@@ -2,8 +2,12 @@
 const nextConfig = {
     reactStrictMode: true,
 
-    // Enable static exports if needed
-    // output: 'export',
+    // Enable static exports for GitHub Pages
+    output: 'export',
+
+    // Base path for GitHub Pages (repository name)
+    basePath: '/OpenSatIntel',
+    assetPrefix: '/OpenSatIntel/',
 
     // Cesium configuration
     webpack: (config, { isServer }) => {
@@ -23,7 +27,7 @@ const nextConfig = {
         NEXT_PUBLIC_GEOPROCESSING_URL: process.env.NEXT_PUBLIC_GEOPROCESSING_URL || 'http://localhost:8000',
     },
 
-    // Image optimization
+    // Image optimization - must be unoptimized for static export
     images: {
         domains: [
             'gibs.earthdata.nasa.gov',
@@ -32,20 +36,8 @@ const nextConfig = {
         unoptimized: true,
     },
 
-    // Headers for Cesium assets
-    async headers() {
-        return [
-            {
-                source: '/cesium/:path*',
-                headers: [
-                    {
-                        key: 'Access-Control-Allow-Origin',
-                        value: '*',
-                    },
-                ],
-            },
-        ];
-    },
+    // Trailing slash for GitHub Pages compatibility
+    trailingSlash: true,
 };
 
 module.exports = nextConfig;
