@@ -113,7 +113,7 @@ export interface OilField extends InfrastructureEntity {
         basin?: string;
         operator?: string;
         productionMbpd?: number;
-        status: 'active' | 'inactive' | 'unknown';
+        status: 'active' | 'inactive' | 'reduced' | 'unknown';
         reserves?: number;
     };
 }
@@ -164,7 +164,7 @@ export interface MiningSite extends InfrastructureEntity {
     properties: {
         mineral: 'gold' | 'iron' | 'bauxite' | 'diamonds' | 'other';
         miningType: 'open_pit' | 'underground' | 'alluvial';
-        status: 'active' | 'inactive' | 'unknown';
+        status: 'active' | 'inactive' | 'reduced' | 'unknown';
     };
 }
 
