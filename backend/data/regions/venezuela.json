@@ -1,0 +1,373 @@
+{
+    "id": "venezuela",
+    "name": "Venezuela",
+    "code": "VE",
+    "bounds": {
+        "north": 12.2,
+        "south": 0.6,
+        "east": -59.8,
+        "west": -73.4
+    },
+    "center": {
+        "latitude": 7.0,
+        "longitude": -66.0
+    },
+    "timezone": "America/Caracas",
+    "infrastructure": {
+        "oilFields": [
+            {
+                "id": "oil-001",
+                "type": "oil_field",
+                "name": "Faja Petrolífera del Orinoco (Junín)",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -64.5,
+                        8.3
+                    ]
+                },
+                "properties": {
+                    "basin": "Orinoco Belt",
+                    "operator": "PDVSA",
+                    "productionMbpd": 150,
+                    "status": "active",
+                    "reserves": 270000
+                },
+                "source": {
+                    "name": "EIA",
+                    "type": "eia",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.95,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "oil-002",
+                "type": "oil_field",
+                "name": "Faja Petrolífera del Orinoco (Carabobo)",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -65.2,
+                        8.1
+                    ]
+                },
+                "properties": {
+                    "basin": "Orinoco Belt",
+                    "operator": "PDVSA / Chevron JV",
+                    "productionMbpd": 120,
+                    "status": "active"
+                },
+                "source": {
+                    "name": "EIA",
+                    "type": "eia",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.92,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "oil-003",
+                "type": "oil_field",
+                "name": "Lago de Maracaibo - Costanero Bolívar",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -71.6,
+                        10.1
+                    ]
+                },
+                "properties": {
+                    "basin": "Maracaibo Basin",
+                    "operator": "PDVSA",
+                    "productionMbpd": 200,
+                    "status": "active"
+                },
+                "source": {
+                    "name": "EIA",
+                    "type": "eia",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.95,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            }
+        ],
+        "refineries": [
+            {
+                "id": "ref-001",
+                "type": "refinery",
+                "name": "Complejo Refinador Paraguaná - Amuay",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -70.2,
+                        11.75
+                    ]
+                },
+                "properties": {
+                    "operator": "PDVSA",
+                    "capacityBpd": 645000,
+                    "products": [
+                        "gasoline",
+                        "diesel",
+                        "jet fuel",
+                        "lubricants"
+                    ],
+                    "status": "reduced"
+                },
+                "source": {
+                    "name": "EIA",
+                    "type": "eia",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.98,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "ref-002",
+                "type": "refinery",
+                "name": "Complejo Refinador Paraguaná - Cardón",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -70.0,
+                        11.65
+                    ]
+                },
+                "properties": {
+                    "operator": "PDVSA",
+                    "capacityBpd": 310000,
+                    "products": [
+                        "gasoline",
+                        "diesel",
+                        "asphalt"
+                    ],
+                    "status": "reduced"
+                },
+                "source": {
+                    "name": "EIA",
+                    "type": "eia",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.98,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "ref-003",
+                "type": "refinery",
+                "name": "Refinería El Palito",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -68.1,
+                        10.5
+                    ]
+                },
+                "properties": {
+                    "operator": "PDVSA",
+                    "capacityBpd": 140000,
+                    "status": "operational"
+                },
+                "source": {
+                    "name": "EIA",
+                    "type": "eia",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.92,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            }
+        ],
+        "ports": [
+            {
+                "id": "port-001",
+                "type": "port",
+                "name": "Terminal de Jose",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -64.95,
+                        10.18
+                    ]
+                },
+                "properties": {
+                    "portType": "oil_terminal",
+                    "operator": "PDVSA",
+                    "berthCount": 8,
+                    "maxDraftM": 18
+                },
+                "source": {
+                    "name": "OSM",
+                    "type": "osm",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.95,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "port-002",
+                "type": "port",
+                "name": "Puerto Cabello",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -68.02,
+                        10.47
+                    ]
+                },
+                "properties": {
+                    "portType": "container",
+                    "operator": "Bolipuertos",
+                    "berthCount": 12,
+                    "maxDraftM": 12
+                },
+                "source": {
+                    "name": "OSM",
+                    "type": "osm",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.98,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            }
+        ],
+        "powerPlants": [
+            {
+                "id": "power-001",
+                "type": "power_plant",
+                "name": "Central Hidroeléctrica Simón Bolívar (Guri)",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -62.98,
+                        7.76
+                    ]
+                },
+                "properties": {
+                    "fuelType": "hydro",
+                    "capacityMw": 10235,
+                    "operator": "Corpoelec",
+                    "status": "operational"
+                },
+                "source": {
+                    "name": "WRI",
+                    "type": "custom",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.99,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "power-002",
+                "type": "power_plant",
+                "name": "Central Hidroeléctrica Macagua",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -62.7,
+                        8.28
+                    ]
+                },
+                "properties": {
+                    "fuelType": "hydro",
+                    "capacityMw": 3140,
+                    "operator": "Corpoelec",
+                    "status": "operational"
+                },
+                "source": {
+                    "name": "WRI",
+                    "type": "custom",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.98,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            }
+        ],
+        "miningZones": [
+            {
+                "id": "mining-001",
+                "type": "mining_site",
+                "name": "Las Cristinas Gold Mine",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -61.95,
+                        6.1
+                    ]
+                },
+                "properties": {
+                    "mineral": "gold",
+                    "miningType": "open_pit",
+                    "status": "active"
+                },
+                "source": {
+                    "name": "USGS",
+                    "type": "custom",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.85,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            },
+            {
+                "id": "mining-002",
+                "type": "mining_site",
+                "name": "Cerro Bolívar Iron Ore",
+                "location": {
+                    "type": "Point",
+                    "coordinates": [
+                        -63.45,
+                        7.45
+                    ]
+                },
+                "properties": {
+                    "mineral": "iron",
+                    "miningType": "open_pit",
+                    "status": "active"
+                },
+                "source": {
+                    "name": "USGS",
+                    "type": "custom",
+                    "retrievedAt": "2024-01-15T00:00:00Z"
+                },
+                "confidence": 0.90,
+                "lastUpdated": "2024-01-15T00:00:00Z"
+            }
+        ]
+    },
+    "aois": [
+        {
+            "id": "orinoco_belt",
+            "name": "Orinoco Oil Belt",
+            "type": "oil_field",
+            "priority": 1,
+            "description": "World's largest oil reserve with extra-heavy crude deposits"
+        },
+        {
+            "id": "maracaibo_basin",
+            "name": "Lake Maracaibo Basin",
+            "type": "oil_field",
+            "priority": 1,
+            "description": "Historic oil production region"
+        },
+        {
+            "id": "paraguana_peninsula",
+            "name": "Paraguaná Peninsula",
+            "type": "refinery",
+            "priority": 1,
+            "description": "Amuay-Cardón refinery complex"
+        },
+        {
+            "id": "arco_minero",
+            "name": "Arco Minero del Orinoco",
+            "type": "mining_zone",
+            "priority": 2,
+            "description": "Mining arc for gold and minerals"
+        }
+    ],
+    "stats": {
+        "oilFields": 47,
+        "refineries": 6,
+        "ports": 12,
+        "powerPlants": 23,
+        "miningZones": 15,
+        "pipelinesKm": 8200
+    }
+}

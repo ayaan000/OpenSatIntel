@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  # =============================================================================
+  # FRONTEND - Next.js Application
+  # =============================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
+      - NEXT_PUBLIC_GEOPROCESSING_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+    networks:
+      - opensatintel
+
+  # =============================================================================
+  # BACKEND - Node.js API Gateway
+  # =============================================================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/Dockerfile.backend
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - API_PORT=4000
+      - DATABASE_URL=postgresql://opensatintel:opensatintel@postgres:5432/opensatintel
+      - REDIS_URL=redis://redis:6379
+      - GEOPROCESSING_URL=http://geoprocessing:8000
+      - CORS_ORIGINS=http://localhost:3000
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - opensatintel
+
+  # =============================================================================
+  # GEOPROCESSING - Python FastAPI Service
+  # =============================================================================
+  geoprocessing:
+    build:
+      context: ./geoprocessing
+      dockerfile: ../docker/Dockerfile.geoprocessing
+    ports:
+      - "8000:8000"
+    environment:
+      - GEOPROCESSING_PORT=8000
+      - DATABASE_URL=postgresql://opensatintel:opensatintel@postgres:5432/opensatintel
+      - REDIS_URL=redis://redis:6379
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:4000
+    volumes:
+      - ./geoprocessing:/app
+      - ./data:/app/data
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - opensatintel
+
+  # =============================================================================
+  # DATABASE - PostgreSQL with PostGIS
+  # =============================================================================
+  postgres:
+    image: postgis/postgis:15-3.3
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=opensatintel
+      - POSTGRES_PASSWORD=opensatintel
+      - POSTGRES_DB=opensatintel
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data/schemas:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opensatintel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - opensatintel
+
+  # =============================================================================
+  # CACHE - Redis
+  # =============================================================================
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - opensatintel
+
+# =============================================================================
+# VOLUMES
+# =============================================================================
+volumes:
+  postgres_data:
+  redis_data:
+
+# =============================================================================
+# NETWORKS
+# =============================================================================
+networks:
+  opensatintel:
+    driver: bridge
